@@ -81,7 +81,7 @@ function renderSetup() {
   $('add-form').querySelector('button').disabled = full;
   $('players-note').textContent =
     full ? `${MAX_PLAYERS}人まで です` :
-    state.names.length === 0 ? 'なまえを いれて「ついか」を おしてね' : '';
+    state.names.length === 0 ? '名前を 入れて「ついか」を おしてね' : '';
 
   $('target').textContent = state.target;
   $('minus').disabled = state.target <= MIN_TARGET;
@@ -160,7 +160,7 @@ $('measure').addEventListener('pointerdown', e => {
     state.running = true;
     $('measure').textContent = 'ストップ';
     $('measure').classList.add('running');
-    $('play-hint').textContent = `${state.target}びょう だと おもったら おしてね`;
+    $('play-hint').textContent = `${state.target}びょう だと 思ったら おしてね`;
     return;
   }
   const ms = now - state.startAt;
@@ -178,7 +178,7 @@ function showResult(cs) {
   $('result-name').textContent = state.names[state.order];
   $('result-time').textContent = fmt(cs);
   $('result-diff').textContent = `（${fmtDiff(diff)}びょう）`;
-  $('result-judge').textContent = diff > 0 ? 'ちょっと ながかった' : diff < 0 ? 'ちょっと みじかかった' : 'ぴったり！';
+  $('result-judge').textContent = diff > 0 ? 'ちょっと 長かった' : diff < 0 ? 'ちょっと みじかかった' : 'ぴったり！';
   const last = state.order >= state.names.length - 1;
   $('next').textContent = last ? 'じゅんいを 見る' : 'つぎの人へ';
   show('result');
