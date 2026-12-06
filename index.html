@@ -46,6 +46,7 @@
 
   <!-- 2. そくてい -->
   <section id="play" class="screen" hidden>
+    <button type="button" class="back" data-back>← さいしょに もどる</button>
     <p class="turn"><span id="play-name"></span><small>さんの 番</small></p>
     <p class="goal">めざせ <b id="play-target"></b> びょう</p>
     <button type="button" id="measure" class="measure">スタート</button>
@@ -54,6 +55,7 @@
 
   <!-- 3. けっか -->
   <section id="result" class="screen" hidden>
+    <button type="button" class="back" data-back>← さいしょに もどる</button>
     <p class="turn"><span id="result-name"></span><small>さんの けっか</small></p>
     <p class="time"><span id="result-time"></span><small>びょう</small></p>
     <p class="diff" id="result-diff"></p>
@@ -71,6 +73,18 @@
   </section>
 
 </main>
+
+<!-- 途中でやめるときの確認 -->
+<div id="confirm" class="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <p id="confirm-title" class="dialog-title">やめて<br>さいしょに もどる？</p>
+    <p class="dialog-note">いまの けっかは きえます</p>
+    <div class="dialog-row">
+      <button type="button" id="confirm-no" class="btn sub">つづける</button>
+      <button type="button" id="confirm-yes" class="btn">もどる</button>
+    </div>
+  </div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

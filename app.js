@@ -235,6 +235,21 @@ $('to-setup').addEventListener('click', () => {
   show('setup');
 });
 
+// ---------- 途中でやめて、さいしょ（せってい）にもどる ----------
+// まちがえて押しても大丈夫なように、確認してからもどる
+for (const b of document.querySelectorAll('[data-back]')) {
+  b.addEventListener('click', () => { $('confirm').hidden = false; });
+}
+$('confirm-no').addEventListener('click', () => { $('confirm').hidden = true; });
+$('confirm-yes').addEventListener('click', () => {
+  $('confirm').hidden = true;
+  state.running = false;
+  state.results = [];
+  keepAwake(false);
+  renderSetup();
+  show('setup');
+});
+
 // ---------- 画面を暗くしない（F9） ----------
 // 対応していない iOS では何もしない
 let wakeLock = null, wantAwake = false;
