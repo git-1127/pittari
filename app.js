@@ -144,6 +144,7 @@ function showTurn() {
   $('play-name').textContent = state.names[state.order];
   $('play-target').textContent = state.target;
   $('measure').textContent = 'スタート';
+  $('measure').classList.remove('running');
   $('play-hint').textContent = 'じゅんびが できたら おしてね';
   show('play');
 }
@@ -158,6 +159,7 @@ $('measure').addEventListener('pointerdown', e => {
     state.startAt = now;
     state.running = true;
     $('measure').textContent = 'ストップ';
+    $('measure').classList.add('running');
     $('play-hint').textContent = `${state.target}びょう だと おもったら おしてね`;
     return;
   }
