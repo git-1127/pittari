@@ -160,7 +160,7 @@ $('measure').addEventListener('pointerdown', e => {
     state.running = true;
     $('measure').textContent = 'ストップ';
     $('measure').classList.add('running');
-    $('play-hint').textContent = `${state.target}びょう だと 思ったら おしてね`;
+    $('play-hint').textContent = `${state.target}秒 だと 思ったら おしてね`;
     return;
   }
   const ms = now - state.startAt;
@@ -177,7 +177,7 @@ function showResult(cs) {
   const diff = cs - state.target * 100;
   $('result-name').textContent = state.names[state.order];
   $('result-time').textContent = fmt(cs);
-  $('result-diff').textContent = `（${fmtDiff(diff)}びょう）`;
+  $('result-diff').textContent = `（${fmtDiff(diff)}秒）`;
   $('result-judge').textContent = diff > 0 ? 'ちょっと 長かった' : diff < 0 ? 'ちょっと みじかかった' : 'ぴったり！';
   const last = state.order >= state.names.length - 1;
   $('next').textContent = last ? 'じゅんいを 見る' : 'つぎの人へ';
@@ -218,7 +218,7 @@ function showRank() {
     nm.textContent = r.name;
     const tm = document.createElement('span');
     tm.className = 'rtime';
-    tm.textContent = `${fmt(r.cs)}びょう`;
+    tm.textContent = `${fmt(r.cs)}秒`;
     const df = document.createElement('small');
     df.textContent = `${fmtDiff(r.diff)}`;
     tm.append(df);
