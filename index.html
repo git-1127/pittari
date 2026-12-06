@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ぴったり何秒？</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ぴったり">
+<meta name="theme-color" content="#F6F7F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121821" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <!-- 1. せってい -->
+  <section id="setup" class="screen">
+    <h1>ぴったり何秒？</h1>
+
+    <div class="card">
+      <h2>さんかする人</h2>
+      <ul id="players" class="players"></ul>
+      <form id="add-form" class="add">
+        <input id="name-input" type="text" maxlength="10" placeholder="なまえ" autocomplete="off" enterkeyhint="done">
+        <button type="submit" class="btn small">ついか</button>
+      </form>
+      <p id="players-note" class="note"></p>
+    </div>
+
+    <div class="card">
+      <h2>なんびょう？</h2>
+      <div class="stepper">
+        <button type="button" id="minus" class="round" aria-label="1びょう へらす">−</button>
+        <div class="target"><span id="target">10</span><small>びょう</small></div>
+        <button type="button" id="plus" class="round" aria-label="1びょう ふやす">＋</button>
+      </div>
+    </div>
+
+    <button type="button" id="start-game" class="btn big">はじめる</button>
+    <p class="version" id="version"></p>
+  </section>
+
+  <!-- 2. そくてい -->
+  <section id="play" class="screen" hidden>
+    <p class="turn"><span id="play-name"></span><small>さんの ばん</small></p>
+    <p class="goal">めざせ <b id="play-target"></b> びょう</p>
+    <button type="button" id="measure" class="measure">スタート</button>
+    <p class="hint" id="play-hint"></p>
+  </section>
+
+  <!-- 3. けっか -->
+  <section id="result" class="screen" hidden>
+    <p class="turn"><span id="result-name"></span><small>さんの けっか</small></p>
+    <p class="time"><span id="result-time"></span><small>びょう</small></p>
+    <p class="diff" id="result-diff"></p>
+    <p class="judge" id="result-judge"></p>
+    <button type="button" id="next" class="btn big">つぎの人へ</button>
+  </section>
+
+  <!-- 4. じゅんい -->
+  <section id="rank" class="screen" hidden>
+    <h1>じゅんい</h1>
+    <p class="goal">めざせ <b id="rank-target"></b> びょう</p>
+    <ol id="ranking" class="ranking"></ol>
+    <button type="button" id="again" class="btn big">もういっかい</button>
+    <button type="button" id="to-setup" class="btn sub">せっていを かえる</button>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

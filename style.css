@@ -1,0 +1,194 @@
+/* 色はここでまとめて決める。ダークモードは下の @media で上書きする */
+:root {
+  --main: #275CB2;
+  --main-dark: #21529E;
+  --sub: #BCC8D5;
+  --text: #333333;
+  --bg: #F6F7F7;
+  --card: #FFFFFF;
+  --muted: #6B7785;
+  --gold: #F5C542;
+  --gold-bg: #FFF6D9;
+  --on-main: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #BCC8D5;
+    --bg: #121821;
+    --card: #1C2530;
+    --muted: #8593A3;
+    --sub: #3A4757;
+    --gold-bg: #3A3220;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-text-size-adjust: 100%;
+}
+button { font-family: inherit; touch-action: manipulation; }
+
+.wrap {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+}
+.screen {
+  min-height: calc(100svh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+.screen[hidden] { display: none; }
+
+h1 {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 32px;
+  color: var(--main);
+}
+@media (prefers-color-scheme: dark) { h1 { color: #8FB2EC; } }
+h2 { margin: 0 0 12px; font-size: 20px; }
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px;
+}
+
+/* ボタン */
+.btn {
+  border: none;
+  border-radius: 999px;
+  background: var(--main);
+  color: var(--on-main);
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn:active { background: var(--main-dark); }
+.btn:disabled { opacity: .4; }
+.btn.big { min-height: 72px; font-size: 26px; padding: 0 24px; }
+.btn.small { min-height: 52px; font-size: 20px; padding: 0 20px; flex: none; }
+.btn.sub { min-height: 60px; font-size: 22px; background: var(--sub); color: var(--text); }
+.btn.sub:active { filter: brightness(.92); }
+
+/* さんかする人 */
+.players { list-style: none; margin: 0 0 12px; padding: 0; }
+.players li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--sub);
+  font-size: 22px;
+}
+.players li:last-child { border-bottom: none; }
+.players .num { color: var(--muted); font-size: 18px; width: 1.5em; text-align: right; }
+.players .pname { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.players .del {
+  width: 48px; height: 48px;
+  border: none; border-radius: 50%;
+  background: var(--sub); color: var(--text);
+  font-size: 22px; cursor: pointer;
+}
+.add { display: flex; gap: 10px; }
+.add input {
+  flex: 1; min-width: 0;
+  height: 52px;
+  border: 2px solid var(--sub);
+  border-radius: 14px;
+  padding: 0 14px;
+  font-size: 20px;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-user-select: text;
+  user-select: text;
+}
+.add input:focus { outline: none; border-color: var(--main); }
+.note { margin: 8px 0 0; min-height: 1.4em; color: var(--muted); font-size: 16px; }
+
+/* なんびょう？ */
+.stepper { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.round {
+  flex: none;
+  width: 72px; height: 72px;
+  border: none; border-radius: 50%;
+  background: var(--main); color: var(--on-main);
+  font-size: 36px; font-weight: bold;
+  cursor: pointer;
+}
+.round:active { background: var(--main-dark); }
+.round:disabled { opacity: .4; }
+.target { flex: 1; text-align: center; font-size: 64px; font-weight: bold; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.target small { font-size: 22px; margin-left: 4px; }
+
+.version { margin: auto 0 0; text-align: center; color: var(--muted); font-size: 14px; }
+
+/* そくてい・けっか */
+.turn { margin: 24px 0 0; text-align: center; font-size: 40px; font-weight: bold; word-break: break-all; }
+.turn small { display: block; font-size: 26px; margin-top: 4px; }
+.goal { margin: 0; text-align: center; font-size: 22px; color: var(--muted); }
+.goal b { color: var(--text); font-size: 28px; }
+
+.measure {
+  width: min(72vw, 300px);
+  aspect-ratio: 1;
+  margin: auto;
+  border: none;
+  border-radius: 50%;
+  background: var(--main);
+  color: var(--on-main);
+  font-size: 40px;
+  font-weight: bold;
+  box-shadow: 0 8px 0 var(--main-dark);
+  cursor: pointer;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.measure:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--main-dark); }
+.hint { margin: 0 0 16px; text-align: center; font-size: 20px; color: var(--muted); min-height: 1.4em; }
+
+.time { margin: auto 0 0; text-align: center; font-size: 80px; font-weight: bold; font-variant-numeric: tabular-nums; }
+.time small { font-size: 28px; margin-left: 4px; }
+.diff { margin: 0; text-align: center; font-size: 32px; font-variant-numeric: tabular-nums; }
+.judge { margin: 0 0 auto; text-align: center; font-size: 26px; color: var(--muted); }
+
+/* じゅんい */
+.ranking { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ranking li {
+  display: grid;
+  grid-template-columns: 3.2em 1fr auto;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-size: 20px;
+}
+.ranking .place { font-weight: bold; font-size: 22px; text-align: center; }
+.ranking .rname { font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ranking .rtime { text-align: right; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.ranking .rtime small { display: block; color: var(--muted); font-size: 16px; }
+.ranking li.first {
+  background: var(--gold-bg);
+  border: 3px solid var(--gold);
+  font-size: 24px;
+  padding: 16px;
+  animation: pop .6s ease-out;
+}
+.ranking li.first .place { font-size: 34px; }
+@keyframes pop {
+  0% { transform: scale(.8); opacity: 0; }
+  60% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+#rank .btn.big { margin-top: auto; }
